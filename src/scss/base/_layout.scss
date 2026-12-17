@@ -1,0 +1,30 @@
+// =============================================================================
+// Layout: content widths shared by the PHP templates and the block content.
+// -----------------------------------------------------------------------------
+// Widths come from theme.json (settings.layout), which WordPress outputs as
+// CSS variables, so changing them there updates both.
+// =============================================================================
+
+// Readable column for page headers, search results and post footers.
+.mw-content {
+	max-width: var(--wp--style--global--content-size, 760px);
+}
+
+.entry-content {
+	// Wide template: every block at the wide width.
+	&--wide {
+		--wp--style--global--content-size: var(--wp--style--global--wide-size, 1320px);
+	}
+
+	// Full-width blocks (all SCF blocks by default) handle their own spacing,
+	// so they sit flush against each other.
+	> .alignfull {
+		margin-top: 0;
+		margin-bottom: 0;
+	}
+
+	// Space below the last normal block before the footer.
+	> :last-child:not(.alignfull) {
+		margin-bottom: $spacer * 3;
+	}
+}

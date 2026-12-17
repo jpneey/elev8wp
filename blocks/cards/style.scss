@@ -1,0 +1,59 @@
+@import "../../src/scss/config";
+
+.cards {
+	&__card {
+		overflow: hidden;
+		transition: transform .2s ease, box-shadow .2s ease;
+
+		// Lift only when the card is a link.
+		&:has(.stretched-link):hover {
+			transform: translateY(-4px);
+			box-shadow: $box-shadow !important;
+		}
+	}
+
+	&__media {
+		overflow: hidden;
+	}
+
+	&__image {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.card-title a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	&__more {
+		font-weight: $font-weight-semibold;
+		color: $primary;
+	}
+
+	// Plain cards: no inner padding, so text lines up with the intro.
+	&--plain .card-body {
+		padding-inline: 0;
+	}
+
+	// Cards on a coloured background keep their own white surface.
+	&.has-text-color .card {
+		color: $body-color;
+	}
+
+	&--plain.has-text-color .card {
+		color: inherit;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cards__card {
+		transition: none;
+
+		&:has(.stretched-link):hover {
+			transform: none;
+		}
+	}
+}

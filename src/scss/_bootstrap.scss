@@ -1,0 +1,52 @@
+// =============================================================================
+// Bootstrap 5.3: selective import
+// -----------------------------------------------------------------------------
+// Comment out components the site doesn't use to shrink the CSS. The
+// configuration block at the top must stay in this order.
+//
+// Bootstrap 5.3 still uses @import; its deprecation warning is silenced in
+// package.json. Dart Sass 2.x can't compile it, which is why sass is pinned to ^1.
+// =============================================================================
+
+// 1. Configuration (required, in this order)
+@import "config";
+@import "bootstrap/scss/utilities";
+
+// 2. Base
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+
+// 3. Components
+@import "bootstrap/scss/tables";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/dropdown";
+@import "bootstrap/scss/button-group";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/card";
+@import "bootstrap/scss/accordion";
+@import "bootstrap/scss/breadcrumb";
+@import "bootstrap/scss/pagination";
+@import "bootstrap/scss/badge";
+@import "bootstrap/scss/alert";
+// @import "bootstrap/scss/progress";
+@import "bootstrap/scss/list-group";
+@import "bootstrap/scss/close";
+// @import "bootstrap/scss/toasts";
+@import "bootstrap/scss/modal";
+@import "bootstrap/scss/tooltip";
+// @import "bootstrap/scss/popover";
+@import "bootstrap/scss/carousel";
+// @import "bootstrap/scss/spinners";
+@import "bootstrap/scss/offcanvas";
+// @import "bootstrap/scss/placeholders";
+
+// 4. Helpers and utilities (utilities API last)
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";

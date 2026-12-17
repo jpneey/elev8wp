@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/cta",
+  "title": "Call to action",
+  "description": "Short heading, a line of text and buttons, as a coloured band or panel.",
+  "category": "elev8",
+  "icon": "megaphone",
+  "keywords": [ "cta", "banner", "contact", "button" ],
+  "textdomain": "elev8",
+  "style": "file:./style.css",
+  "supports": {
+    "align": [ "full" ],
+    "anchor": true,
+    "html": false,
+    "jsx": true,
+    "color": { "background": true, "text": true, "__experimentalSkipSerialization": true },
+    "spacing": { "padding": [ "top", "bottom" ], "margin": [ "top", "bottom" ] }
+  },
+  "attributes": {
+    "align": { "type": "string", "default": "full" },
+    "backgroundColor": { "type": "string", "default": "primary" },
+    "textColor": { "type": "string", "default": "white" },
+    "style": {
+      "type": "object",
+      "default": { "spacing": { "padding": { "top": "var:preset|spacing|5", "bottom": "var:preset|spacing|5" } } }
+    }
+  },
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php",
+    "blockVersion": 3
+  }
+}

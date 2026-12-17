@@ -1,0 +1,62 @@
+// =============================================================================
+// WordPress core classes
+// =============================================================================
+
+// Accessibility
+.screen-reader-text {
+	@include visually-hidden-focusable();
+}
+
+.skip-link:focus {
+	position: fixed;
+	top: $spacer;
+	left: $spacer;
+	z-index: $zindex-fixed + 10;
+	padding: $spacer * .5 $spacer;
+	background: $body-bg;
+	color: $body-color;
+}
+
+// Alignment (classic content and the block editor's align classes)
+.alignleft {
+	float: left;
+	margin: 0 $spacer $spacer 0;
+}
+
+.alignright {
+	float: right;
+	margin: 0 0 $spacer $spacer;
+}
+
+.aligncenter {
+	display: block;
+	margin-inline: auto;
+}
+
+// Media
+.wp-caption,
+.wp-element-caption,
+figcaption {
+	margin-top: $spacer * .5;
+	font-size: $small-font-size;
+	color: $text-muted;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+// Admin bar offset for sticky/fixed elements
+.admin-bar {
+	--elev8-admin-bar: 32px;
+
+	@media (max-width: 782px) {
+		--elev8-admin-bar: 46px;
+	}
+
+	// Below 600px the admin bar scrolls away with the page.
+	@media (max-width: 600px) {
+		--elev8-admin-bar: 0px;
+	}
+}

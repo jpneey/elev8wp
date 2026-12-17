@@ -1,0 +1,44 @@
+{
+  "name": "elev8",
+  "version": "0.1.0",
+  "private": true,
+  "description": "elev8 starter theme: Bootstrap 5, Sass, Secure Custom Fields blocks.",
+  "license": "GPL-2.0-or-later",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm-run-all clean theme-json --parallel build:*",
+    "build:css": "npm-run-all css:compile css:prefix",
+    "build:js": "esbuild src/js/main.js src/js/editor.js --bundle --minify --sourcemap --target=es2019 --outdir=dist/js",
+    "css:compile": "sass --style=compressed --source-map --load-path=node_modules --quiet-deps --silence-deprecation=import src/scss/main.scss:dist/css/main.css src/scss/editor.scss:dist/css/editor.css blocks:blocks",
+    "css:prefix": "postcss \"dist/css/*.css\" --replace --map && node scripts/prefix-blocks.mjs",
+    "watch": "npm-run-all --parallel watch:*",
+    "watch:css": "sass --watch --style=expanded --source-map --load-path=node_modules --quiet-deps --silence-deprecation=import src/scss/main.scss:dist/css/main.css src/scss/editor.scss:dist/css/editor.css blocks:blocks",
+    "watch:js": "esbuild src/js/main.js src/js/editor.js --bundle --sourcemap --target=es2019 --outdir=dist/js --watch=forever",
+    "watch:theme-json": "node scripts/theme-json.mjs --watch",
+    "dev": "npm-run-all --parallel watch:* serve",
+    "serve": "node scripts/serve.mjs",
+    "clean": "node scripts/clean.mjs",
+    "theme-json": "node scripts/theme-json.mjs",
+    "theme-json:check": "node scripts/theme-json.mjs --check",
+    "block:new": "node scripts/new-block.mjs"
+  },
+  "browserslist": [
+    ">= 0.5%",
+    "last 2 major versions",
+    "not dead",
+    "not Explorer <= 11"
+  ],
+  "devDependencies": {
+    "@popperjs/core": "^2.11.8",
+    "autoprefixer": "^10.7.1",
+    "bootstrap": "^5.3.9",
+    "browser-sync": "^3.0.4",
+    "esbuild": "^0.28.2",
+    "npm-run-all2": "^9.1.0",
+    "postcss": "^8.5.35",
+    "postcss-cli": "^12.0.0",
+    "sass": "^1.109.0"
+  }
+}

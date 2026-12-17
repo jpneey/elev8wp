@@ -1,0 +1,106 @@
+@import "../../src/scss/config";
+
+// Card and star styles are in src/scss/components/_review-card.scss (main.css),
+// since the card partial is reusable outside this block.
+
+.reviews {
+	&__intro {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: $spacer;
+	}
+
+	&__summary {
+		display: flex;
+		align-items: center;
+		gap: $spacer * .5;
+	}
+
+	// Cards keep a light surface on coloured backgrounds.
+	&.has-text-color .review-card {
+		color: $body-color;
+	}
+
+	// Slider: CSS scroll-snap; view.js adds the arrow buttons' behaviour.
+	&__track {
+		--reviews-gap: #{$spacer * 1.5};
+		--reviews-visible: 1;
+
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: calc((100% - (var(--reviews-visible) - 1) * var(--reviews-gap)) / var(--reviews-visible));
+		gap: var(--reviews-gap);
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scroll-behavior: smooth;
+		scrollbar-width: none;
+		padding-bottom: 2px; // room for card borders
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid $primary;
+			outline-offset: 4px;
+		}
+
+		@include media-breakpoint-up(md) {
+			--reviews-visible: 2;
+		}
+
+		@include media-breakpoint-up(lg) {
+			--reviews-visible: var(--reviews-columns, 3);
+		}
+	}
+
+	&__slide {
+		scroll-snap-align: start;
+	}
+
+	&__controls {
+		display: flex;
+		justify-content: flex-end;
+		gap: $spacer * .5;
+		margin-top: $spacer * 1.5;
+	}
+
+	// Hidden until view.js finds there's something to scroll.
+	&__slider:not(.is-scrollable) &__controls {
+		display: none;
+	}
+
+	&__arrow {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
+		border: $border-width solid currentColor;
+		border-radius: 50%;
+		background: transparent;
+		color: inherit;
+		transition: background-color .15s ease, color .15s ease, opacity .15s ease;
+
+		&:hover:not(:disabled) {
+			background-color: $primary;
+			border-color: $primary;
+			color: $white;
+		}
+
+		&:disabled {
+			opacity: .3;
+			cursor: default;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reviews__track {
+		scroll-behavior: auto;
+	}
+}

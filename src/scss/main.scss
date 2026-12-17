@@ -1,0 +1,14 @@
+// =============================================================================
+// elev8: front-end stylesheet → dist/css/main.css
+// =============================================================================
+
+@import "bootstrap";
+
+// Base
+@import "base/wordpress";
+@import "base/layout";
+@import "base/typography";
+@import "base/blocks";
+
+// Components: header, footer and other site-wide parts.
+@import "components/index";

@@ -1,0 +1,126 @@
+{
+    "key": "group_elev8_hero",
+    "title": "Block: Hero",
+    "fields": [
+        {
+            "key": "field_elev8_hero_layout",
+            "label": "Layout",
+            "name": "layout",
+            "type": "button_group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "value",
+            "allow_null": 0,
+            "layout": "horizontal",
+            "choices": {
+                "background": "Image behind",
+                "split": "Image beside"
+            },
+            "default_value": "background"
+        },
+        {
+            "key": "field_elev8_hero_image",
+            "label": "Image",
+            "name": "image",
+            "type": "image",
+            "instructions": "At least 1920px wide for \"Image behind\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "preview_size": "medium",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": ""
+        },
+        {
+            "key": "field_elev8_hero_min_height",
+            "label": "Height",
+            "name": "min_height",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "choices": {
+                "auto": "Fit content",
+                "half": "Half screen",
+                "large": "Three-quarter screen",
+                "full": "Full screen"
+            },
+            "default_value": "auto"
+        },
+        {
+            "key": "field_elev8_hero_overlay",
+            "label": "Image darkness",
+            "name": "overlay",
+            "type": "range",
+            "instructions": "Darkens the image so white text stays readable.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_elev8_hero_layout",
+                        "operator": "==",
+                        "value": "background"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "prepend": "",
+            "append": "%",
+            "default_value": 50,
+            "min": 0,
+            "max": 90,
+            "step": 10
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/hero"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797496000
+}

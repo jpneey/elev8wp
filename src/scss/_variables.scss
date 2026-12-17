@@ -1,0 +1,74 @@
+// =============================================================================
+// Bootstrap variable overrides
+// -----------------------------------------------------------------------------
+// Set brand tokens here, before Bootstrap's own variables load. Anything not
+// overridden falls back to Bootstrap's default. Full list:
+// node_modules/bootstrap/scss/_variables.scss
+//
+// theme.json's palette, fonts, font sizes, spacing and widths are generated
+// from these values by `npm run theme-json` (run by build and watch).
+// src/scss/theme-json.scss picks which variables go where.
+// =============================================================================
+
+// Colours ---------------------------------------------------------------------
+$primary:   #0d6efd;
+$secondary: #6c757d;
+$success:   #198754;
+$info:      #0dcaf0;
+$warning:   #ffc107;
+$danger:    #dc3545;
+$light:     #f8f9fa;
+$dark:      #212529;
+
+$body-color: $dark;
+$body-bg:    #fff;
+
+// Typography ------------------------------------------------------------------
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$headings-font-family:   null; // null = inherit body font
+$font-size-base:         1rem;
+$line-height-base:       1.6;
+$headings-font-weight:   700;
+
+// Spacing ---------------------------------------------------------------------
+// Bootstrap's scale plus a 6th step (5rem) for section padding. Also the
+// editor's spacing presets: --wp--preset--spacing--1 … --6.
+$spacer: 1rem;
+$spacers: (
+	0: 0,
+	1: $spacer * .25,
+	2: $spacer * .5,
+	3: $spacer,
+	4: $spacer * 1.5,
+	5: $spacer * 3,
+	6: $spacer * 5
+);
+
+// Layout ----------------------------------------------------------------------
+// Reading width for post and page content (theme.json layout.contentSize).
+// The wide width is the largest container width below.
+$content-width: 760px;
+
+$grid-breakpoints: (
+	xs: 0,
+	sm: 576px,
+	md: 768px,
+	lg: 992px,
+	xl: 1200px,
+	xxl: 1400px
+);
+
+$container-max-widths: (
+	sm: 540px,
+	md: 720px,
+	lg: 960px,
+	xl: 1140px,
+	xxl: 1320px
+);
+
+// Components ------------------------------------------------------------------
+$enable-shadows:       false;
+$enable-negative-margins: true;
+$border-radius:        .375rem;
+$btn-padding-y:        .625rem;
+$btn-padding-x:        1.5rem;

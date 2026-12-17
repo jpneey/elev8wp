@@ -1,0 +1,54 @@
+// =============================================================================
+// Review card and star rating (template-parts/partials/review-card.php,
+// elev8_star_rating()). In main.css because the card is reusable outside the
+// Reviews block.
+// =============================================================================
+
+.star-rating {
+	display: inline-flex;
+	gap: 2px;
+	color: $warning;
+	line-height: 1;
+	vertical-align: middle;
+
+	.star--empty {
+		opacity: .25;
+	}
+}
+
+.review-card {
+	border: $border-width solid $border-color;
+	box-shadow: none;
+
+	&__quote {
+		font-size: $font-size-base * 1.0625;
+
+		p:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	// Undo the image-caption styling figcaption gets in base/_wordpress.scss.
+	&__author {
+		color: inherit;
+		font-size: inherit;
+	}
+
+	&__photo,
+	&__initial {
+		flex: 0 0 auto;
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: 50%;
+		object-fit: cover;
+	}
+
+	&__initial {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		background: rgba($primary, .1);
+		color: $primary;
+		font-weight: $font-weight-bold;
+	}
+}

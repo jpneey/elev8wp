@@ -1,0 +1,205 @@
+{
+    "key": "group_elev8_reviews",
+    "title": "Block: Reviews",
+    "fields": [
+        {
+            "key": "field_elev8_reviews_selection",
+            "label": "Show",
+            "name": "selection",
+            "type": "button_group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "value",
+            "allow_null": 0,
+            "layout": "horizontal",
+            "choices": {
+                "latest": "Latest reviews",
+                "choose": "Choose reviews"
+            },
+            "default_value": "latest"
+        },
+        {
+            "key": "field_elev8_reviews_items",
+            "label": "Reviews",
+            "name": "items",
+            "type": "post_object",
+            "instructions": "Shown in the order chosen.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_elev8_reviews_selection",
+                        "operator": "==",
+                        "value": "choose"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "elev8_review"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "taxonomy": [],
+            "return_format": "id",
+            "multiple": 1,
+            "allow_null": 0,
+            "bidirectional": 0,
+            "ui": 1,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_elev8_reviews_count",
+            "label": "How many",
+            "name": "count",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_elev8_reviews_selection",
+                        "operator": "==",
+                        "value": "latest"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "min": 1,
+            "max": 24,
+            "step": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "default_value": 6
+        },
+        {
+            "key": "field_elev8_reviews_min_rating",
+            "label": "Minimum rating",
+            "name": "min_rating",
+            "type": "button_group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_elev8_reviews_selection",
+                        "operator": "==",
+                        "value": "latest"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "value",
+            "allow_null": 0,
+            "layout": "horizontal",
+            "choices": {
+                "1": "Any",
+                "4": "4+",
+                "5": "5 only"
+            },
+            "default_value": "1"
+        },
+        {
+            "key": "field_elev8_reviews_layout",
+            "label": "Layout",
+            "name": "layout",
+            "type": "button_group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "value",
+            "allow_null": 0,
+            "layout": "horizontal",
+            "choices": {
+                "grid": "Grid",
+                "slider": "Slider"
+            },
+            "default_value": "grid"
+        },
+        {
+            "key": "field_elev8_reviews_columns",
+            "label": "Columns",
+            "name": "columns",
+            "type": "button_group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "value",
+            "allow_null": 0,
+            "layout": "horizontal",
+            "choices": {
+                "2": "2",
+                "3": "3"
+            },
+            "default_value": "3"
+        },
+        {
+            "key": "field_elev8_reviews_show_summary",
+            "label": "Show average rating",
+            "name": "show_summary",
+            "type": "true_false",
+            "instructions": "e.g. \"4.9 out of 5 from 12 reviews\", worked out from every published review.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/reviews"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797496000
+}

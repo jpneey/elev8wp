@@ -1,0 +1,21 @@
+@import "../../src/scss/config";
+
+.faqs {
+	&__inner {
+		max-width: 860px;
+	}
+
+	.accordion-button {
+		font-weight: $font-weight-semibold;
+		font-size: $font-size-base * 1.0625;
+	}
+
+	.accordion-body > :last-child {
+		margin-bottom: 0;
+	}
+
+	// On coloured backgrounds the accordion keeps its own light surface.
+	&.has-text-color .accordion {
+		color: $body-color;
+	}
+}

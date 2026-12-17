@@ -1,0 +1,23 @@
+// =============================================================================
+// elev8: block editor tweaks → dist/css/editor.css
+// -----------------------------------------------------------------------------
+// The editor also loads main.css, so blocks already preview with the front-end
+// styles. Only put editor-only fixes here.
+// =============================================================================
+
+@import "config";
+
+// Give the post title the same font as the front-end headings.
+.editor-post-title__input {
+	font-family: $headings-font-family;
+	font-weight: $headings-font-weight;
+}
+
+// SCF blocks: the editor puts the block's padding on its own wrapper, outside
+// the block's markup, so backgrounds (e.g. the hero image) wouldn't fill it.
+// elev8_block_attrs() puts the padding on the block's own element in the
+// preview instead, so remove it from the wrapper here.
+.block-editor-block-list__block.wp-block[class*="wp-block-acf-"] {
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}

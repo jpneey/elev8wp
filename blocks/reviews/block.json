@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/reviews",
+  "title": "Reviews",
+  "description": "Customer reviews with star ratings, as a grid or slider, with an optional average rating.",
+  "category": "elev8",
+  "icon": "star-filled",
+  "keywords": [ "testimonials", "reviews", "ratings", "stars", "quotes" ],
+  "textdomain": "elev8",
+  "style": "file:./style.css",
+  "viewScript": "file:./view.js",
+  "supports": {
+    "align": [ "full" ],
+    "anchor": true,
+    "html": false,
+    "jsx": true,
+    "color": { "background": true, "text": true },
+    "spacing": { "padding": [ "top", "bottom" ], "margin": [ "top", "bottom" ] }
+  },
+  "attributes": {
+    "align": { "type": "string", "default": "full" },
+    "style": {
+      "type": "object",
+      "default": { "spacing": { "padding": { "top": "var:preset|spacing|6", "bottom": "var:preset|spacing|6" } } }
+    }
+  },
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php",
+    "blockVersion": 3
+  }
+}

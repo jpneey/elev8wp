@@ -1,0 +1,38 @@
+// =============================================================================
+// Shared styles for the theme's SCF blocks (blocks/*). Each block's own
+// styles are in blocks/<slug>/style.scss.
+// =============================================================================
+
+.elev8-block {
+	position: relative;
+
+	// InnerBlocks content: no trailing margin on the last item, buttons
+	// spaced from the text above them.
+	:where(.block-content) > :last-child {
+		margin-bottom: 0;
+	}
+
+	:where(.block-content) > .wp-block-buttons {
+		margin-top: $spacer * 1.5;
+	}
+
+	// Coloured backgrounds: links follow the text colour.
+	&.has-text-color :where(.block-content) a:not(.wp-element-button) {
+		color: inherit;
+	}
+}
+
+// Intro above a block's items (cards, FAQs): spaced from the items below.
+.block-intro {
+	margin-bottom: $spacer * 2.5;
+}
+
+// Editor-only prompt for empty blocks (elev8_block_placeholder()).
+.elev8-block-placeholder {
+	padding: $spacer * 1.5;
+	border: 2px dashed $border-color;
+	border-radius: $border-radius;
+	color: $text-muted;
+	text-align: center;
+	font-size: $font-size-sm;
+}

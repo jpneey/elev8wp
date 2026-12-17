@@ -1,0 +1,3 @@
+.cards__card{overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}.cards__card:has(.stretched-link):hover{transform:translateY(-4px);box-shadow:0 .5rem 1rem rgba(0,0,0,.15) !important}.cards__media{overflow:hidden}.cards__image{display:block;width:100%;height:100%;-o-object-fit:cover;object-fit:cover}.cards .card-title a{color:inherit;text-decoration:none}.cards__more{font-weight:600;color:#0d6efd}.cards--plain .card-body{padding-inline:0}.cards.has-text-color .card{color:#212529}.cards--plain.has-text-color .card{color:inherit}@media(prefers-reduced-motion: reduce){.cards__card{transition:none}.cards__card:has(.stretched-link):hover{transform:none}}
+
+/*# sourceMappingURL=style.css.map */

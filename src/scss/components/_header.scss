@@ -1,0 +1,64 @@
+// =============================================================================
+// Site header
+// -----------------------------------------------------------------------------
+// .site-header is the <header> in header.php (front end only): stickiness and
+// border. Everything inside is scoped to .site-header__bar, the part's own
+// outer group, so it also styles the header in the Site Editor.
+// =============================================================================
+
+.site-header {
+	position: sticky;
+	top: var(--elev8-admin-bar, 0px);
+	z-index: $zindex-sticky;
+	border-bottom: $border-width solid $border-color;
+}
+
+.site-header__bar {
+	// Logo or the site-title fallback (inc/block-parts.php).
+	.wp-block-site-logo img {
+		height: auto;
+	}
+
+	.site-logo-fallback a {
+		color: $body-color;
+		text-decoration: none;
+	}
+
+	// Navigation links
+	.wp-block-navigation {
+		font-weight: $font-weight-medium;
+		gap: $spacer * 1.5;
+
+		a {
+			color: $body-color;
+			text-decoration: none;
+
+			&:hover,
+			&:focus-visible {
+				color: $primary;
+			}
+		}
+
+		.current-menu-item > a,
+		[aria-current="page"] {
+			color: $primary;
+		}
+	}
+
+	// Mobile menu overlay (core opens it below 600px): left-aligned, larger links.
+	.wp-block-navigation__responsive-container.is-menu-open {
+		padding: $spacer * 1.5;
+
+		.wp-block-navigation__responsive-container-content,
+		.wp-block-navigation__container {
+			align-items: flex-start;
+			gap: $spacer * 1.25;
+			font-size: $font-size-lg * 1.125;
+		}
+	}
+}
+
+// Room for the header when jumping to an anchor.
+html {
+	scroll-padding-top: calc(var(--elev8-admin-bar, 0px) + 5rem);
+}

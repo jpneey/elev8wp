@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Source maps (built locally; dist/*.css and *.js are committed)
+*.map
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+npm-debug.log*

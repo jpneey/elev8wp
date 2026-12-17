@@ -1,0 +1,56 @@
+@import "../../src/scss/config";
+
+.cta {
+	// Boxed: rounded coloured panel inside the container.
+	&--boxed .cta__panel {
+		padding: $spacer * 3 $spacer * 1.5;
+		border-radius: $border-radius-xl;
+
+		@include media-breakpoint-up(md) {
+			padding: $spacer * 3.5 $spacer * 3;
+		}
+	}
+
+	&__content .wp-block-heading {
+		margin-bottom: $spacer * .75;
+	}
+
+	// White buttons on a coloured background read better than primary-on-primary.
+	.has-background .wp-block-button:not(.is-style-outline) .wp-element-button,
+	&.has-background .wp-block-button:not(.is-style-outline) .wp-element-button {
+		background-color: $white;
+		color: $dark;
+	}
+
+	// Centred
+	&--centered &__content {
+		max-width: 720px;
+		margin-inline: auto;
+		text-align: center;
+
+		.wp-block-buttons {
+			justify-content: center;
+		}
+	}
+
+	// Text left, buttons right (stacks on small screens). The grid places the
+	// buttons in a second column beside however many text blocks there are.
+	&--split &__content {
+		@include media-breakpoint-up(lg) {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			column-gap: $spacer * 3;
+			align-items: center;
+
+			> * {
+				grid-column: 1;
+			}
+
+			> .wp-block-buttons {
+				grid-column: 2;
+				grid-row: 1 / span 10;
+				margin-top: 0;
+			}
+		}
+	}
+}

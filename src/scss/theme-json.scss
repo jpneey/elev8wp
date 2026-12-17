@@ -1,0 +1,76 @@
+// =============================================================================
+// Tokens for theme.json, read by scripts/theme-json.mjs.
+// -----------------------------------------------------------------------------
+// Not part of the site's CSS. The script compiles this file, reads each rule
+// below, and writes the values into theme.json, so the editor offers the same
+// colours, fonts, sizes and spacing as Bootstrap.
+//
+// Each rule is one theme.json setting; each custom property is one entry
+// (slug: value). Add, remove or reorder entries here: theme.json follows.
+// Editor labels come from the slug ("primary" → "Primary", "h2" → "Heading 2").
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@import "config";
+
+// settings.color.palette
+.palette {
+	--primary: #{$primary};
+	--secondary: #{$secondary};
+	--dark: #{$dark};
+	--light: #{$light};
+	--white: #{$white};
+	--success: #{$success};
+	--warning: #{$warning};
+	--danger: #{$danger};
+}
+
+// settings.typography.fontFamilies
+.font-families {
+	--body: #{meta.inspect($font-family-sans-serif)};
+
+	@if $headings-font-family {
+		--heading: #{meta.inspect($headings-font-family)};
+	}
+}
+
+// settings.typography.fontSizes
+.font-sizes {
+	--small: #{$font-size-sm};
+	--base: #{$font-size-base};
+	--lead: #{$lead-font-size};
+	--h4: #{$h4-font-size};
+	--h3: #{$h3-font-size};
+	--h2: #{$h2-font-size};
+	--h1: #{$h1-font-size};
+}
+
+// settings.spacing.spacingSizes (step 0 is skipped)
+.spacing-sizes {
+	@each $step, $size in $spacers {
+		@if $step != 0 {
+			--#{$step}: #{$size};
+		}
+	}
+}
+
+// settings.layout
+.layout {
+	--contentSize: #{$content-width};
+	--wideSize: #{map.get($container-max-widths, xxl)};
+}
+
+// styles.spacing.padding (left and right): matches .container's side padding.
+.root-padding {
+	--x: #{$container-padding-x * .5};
+}
+
+// styles.elements.button: core Button blocks match Bootstrap's .btn.
+.button {
+	--radius: #{$border-radius};
+	--padding-y: #{$btn-padding-y};
+	--padding-x: #{$btn-padding-x};
+	--font-size: #{$font-size-base};
+	--line-height: #{$btn-line-height};
+}

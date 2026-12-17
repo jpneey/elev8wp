@@ -1,0 +1,16 @@
+// =============================================================================
+// Bootstrap configuration only: functions, variables, mixins. Outputs no CSS.
+// -----------------------------------------------------------------------------
+// Import this from any stylesheet compiled on its own (editor.scss, each
+// block's style.scss) to use $variables and mixins such as
+// media-breakpoint-up() without pulling in Bootstrap's CSS again.
+//
+//   Block:  @import "../../src/scss/config";
+// =============================================================================
+
+@import "bootstrap/scss/functions";
+@import "variables";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";

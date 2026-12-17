@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/cards",
+  "title": "Cards",
+  "description": "A grid of cards with image, title, text and link, under an optional intro.",
+  "category": "elev8",
+  "icon": "grid-view",
+  "keywords": [ "grid", "features", "services", "tiles", "columns" ],
+  "textdomain": "elev8",
+  "style": "file:./style.css",
+  "supports": {
+    "align": [ "full" ],
+    "anchor": true,
+    "html": false,
+    "jsx": true,
+    "color": { "background": true, "text": true },
+    "spacing": { "padding": [ "top", "bottom" ], "margin": [ "top", "bottom" ] }
+  },
+  "attributes": {
+    "align": { "type": "string", "default": "full" },
+    "style": {
+      "type": "object",
+      "default": { "spacing": { "padding": { "top": "var:preset|spacing|6", "bottom": "var:preset|spacing|6" } } }
+    }
+  },
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php",
+    "blockVersion": 3
+  }
+}

@@ -1,0 +1,45 @@
+// =============================================================================
+// Site footer
+// -----------------------------------------------------------------------------
+// Scoped to .site-footer__main, the part's own outer group, so the styles
+// also apply in the Site Editor (where footer.php's <footer> doesn't exist).
+// =============================================================================
+
+.site-footer__main {
+	a {
+		color: inherit;
+		text-decoration: none;
+
+		&:hover,
+		&:focus-visible {
+			text-decoration: underline;
+		}
+	}
+
+	.site-logo-fallback a,
+	.wp-block-site-title a {
+		color: inherit;
+	}
+
+	.wp-block-heading {
+		margin-bottom: $spacer;
+		letter-spacing: .05em;
+		opacity: .75;
+	}
+
+	.wp-block-navigation {
+		gap: $spacer * .5;
+	}
+
+	.site-footer__columns {
+		gap: $spacer * 2;
+	}
+
+	.site-footer__bottom {
+		border-top: $border-width solid rgba($white, .15);
+
+		p {
+			margin-bottom: 0;
+		}
+	}
+}

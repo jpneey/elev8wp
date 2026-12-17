@@ -1,0 +1,14 @@
+// =============================================================================
+// Typography
+// =============================================================================
+
+// Long-form content inside the block editor's output.
+.entry-content {
+	> * + * {
+		margin-top: $spacer;
+	}
+
+	> :where(h2, h3, h4) {
+		margin-top: $spacer * 2;
+	}
+}
